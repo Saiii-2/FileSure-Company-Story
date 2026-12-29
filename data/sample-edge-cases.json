@@ -1,0 +1,79 @@
+
+{
+  "company": "Apex Digital Solutions Private Limited",
+  "note": "Fictional edge-case testing dataset.",
+  "filings": [
+    {
+      "id": "A001",
+      "form": "Incorporation",
+      "filed": "15/06/2019",
+      "directors": ["Kiran Rao", "Neha Sharma"],
+      "capital_inr": 1000000
+    },
+    {
+      "id": "A002",
+      "form": "Accounts",
+      "financial_year": "2019-20",
+      "filed": "30/09/2020",
+      "revenue": 5000000,
+      "profit": 500000,
+      "unit": "rupees"
+    },
+    {
+      "id": "A003",
+      "form": "Accounts",
+      "financial_year": "2020-21",
+      "filed": "30/09/2021",
+      "revenue": 7000000,
+      "profit": 800000,
+      "unit": "rupees"
+    },
+    {
+      "id": "A004",
+      "form": "Accounts",
+      "financial_year": "2022-23",
+      "filed": "30/09/2023",
+      "revenue": 9000000,
+      "profit": -1000000,
+      "unit": "rupees"
+    },
+    {
+      "id": "A005",
+      "form": "Accounts",
+      "financial_year": "2023-24",
+      "filed": "15/09/2024",
+      "revenue": 12000000,
+      "profit": 1500000,
+      "unit": "rupees",
+      "note": "Original filing"
+    },
+    {
+      "id": "A006",
+      "form": "Accounts",
+      "financial_year": "2023-24",
+      "filed": "20/10/2024",
+      "revenue": 14000000,
+      "profit": 2000000,
+      "unit": "rupees",
+      "note": "Revised filing"
+    },
+    {
+      "id": "A007",
+      "form": "Accounts",
+      "financial_year": "2024-25",
+      "filed": "30/09/2025",
+      "revenue": 18000000,
+      "profit": 3000000,
+      "unit": "rupees"
+    },
+    {
+      "id": "A007",
+      "form": "Accounts",
+      "financial_year": "2024-25",
+      "filed": "30/09/2025",
+      "revenue": 18000000,
+      "profit": 3000000,
+      "unit": "rupees"
+    }
+  ]
+}

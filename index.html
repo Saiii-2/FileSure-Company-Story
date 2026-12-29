@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html lang="en"> <head>     <meta charset="UTF-8">     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>FileSure | Company Financial Analysis</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+<body>
+
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">F</div>
+        <div>
+            <h1>FileSure</h1>
+            <p>Company Financial Intelligence</p>
+        </div>
+    </div>
+
+    <div class="header-status">
+        <span class="status-dot"></span>
+        Analysis Workspace
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- UPLOAD SCREEN -->
+    <div id="uploadScreen">
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">FINANCIAL INTELLIGENCE PLATFORM</span>
+                <h2>Understand your company's financial story.</h2>
+                <p>
+                    Upload company filing data to explore financial performance,
+                    identify unusual changes and understand important company events.
+                </p>
+            </div>
+        </section>
+
+        <section class="upload-section card" id="uploadSection">
+
+            <div class="section-heading">
+                <div>
+                    <h3>Upload company data</h3>
+                    <p>Select a company JSON file to begin analysis.</p>
+                </div>
+
+                <span class="step-label">STEP 01</span>
+            </div>
+
+            <label class="upload-area" for="jsonFile">
+                <div class="upload-icon">↑</div>
+                <h3>Choose your JSON file</h3>
+                <p>Upload a valid company filings JSON file.</p>
+                <span class="browse-button">Browse files</span>
+
+                <input
+                    type="file"
+                    id="jsonFile"
+                    accept=".json,application/json"
+                >
+            </label>
+
+            <div id="fileName" class="file-name"></div>
+
+            <button id="analyzeButton" class="primary-button" disabled>
+                Analyze company data
+            </button>
+
+            <p id="uploadMessage" class="message" role="status"></p>
+
+        </section>
+
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <section id="loadingScreen" class="loading-screen hidden">
+
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+
+            <h2>Analyzing company data</h2>
+
+            <p id="loadingMessage">
+                Preparing your financial report...
+            </p>
+
+            <div class="loading-progress">
+                <div class="loading-progress-bar"></div>
+            </div>
+
+            <span>Please wait while FileSure processes your filings.</span>
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD SCREEN -->
+    <section id="dashboardScreen" class="hidden">
+
+        <div class="dashboard-navigation">
+            <button id="backButton" class="back-button" type="button">
+                ← Back to Upload
+            </button>
+
+            <span>COMPANY ANALYSIS REPORT</span>
+        </div>
+
+        <section id="dashboard" class="dashboard">
+
+            <div class="dashboard-heading">
+                <div>
+                    <span class="eyebrow">COMPANY REPORT</span>
+                    <h2 id="companyName">Company Name</h2>
+                    <p id="incorporationInfo"></p>
+                </div>
+
+                <span id="processingStatus" class="status-badge">
+                    Analysis completed
+                </span>
+            </div>
+
+            <section class="summary-grid">
+
+                <article class="summary-card">
+                    <span>Cumulative Reported Revenue</span>
+                    <h3 id="totalRevenue">—</h3>
+                    <p>Sum across available financial years</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>Latest Reported Profit / Loss</span>
+                    <h3 id="latestProfit">—</h3>
+                    <p id="latestProfitYear">Latest available year</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>Financial Years Available</span>
+                    <h3 id="availableYears">—</h3>
+                    <p id="missingYears">Missing years: —</p>
+                </article>
+
+                <article class="summary-card">
+                    <span>Financial Warnings</span>
+                    <h3 id="warningCount">—</h3>
+                    <p>Items requiring attention</p>
+                </article>
+
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Financial performance</h3>
+                        <p>Revenue and reported profit/loss (₹ lakh)</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="financialChart"></canvas>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Financial warnings</h3>
+                        <p>Unusual financial movements identified during analysis.</p>
+                    </div>
+                </div>
+
+                <div id="warningsContainer"></div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Yearly financial summary</h3>
+                        <p>Financial performance across reported years.</p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Financial Year</th>
+                                <th>Status</th>
+                                <th>Revenue (₹ Lakh)</th>
+                                <th>Reported Profit / Loss (₹ Lakh)</th>
+                                <th>Profit Margin</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="financialTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Company timeline</h3>
+                        <p>Important corporate filings and events.</p>
+                    </div>
+                </div>
+
+                <div id="timelineContainer" class="timeline"></div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Company information</h3>
+                        <p>Details available in the uploaded filings.</p>
+                    </div>
+                </div>
+
+                <div id="companyInformation" class="information-grid"></div>
+            </section>
+
+            <section class="card">
+                <div class="section-heading">
+                    <div>
+                        <h3>Data quality</h3>
+                        <p>Information that may require verification.</p>
+                    </div>
+                </div>
+
+                <div id="dataQualityContainer"></div>
+            </section>
+
+        </section>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>FileSure — Company Financial Analysis</p>
+    <p>For informational purposes only. Not financial advice.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+
+
+</body> </html>

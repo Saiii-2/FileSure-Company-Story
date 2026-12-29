@@ -1,0 +1,83 @@
+
+{
+  "company": "Nova Technologies Private Limited",
+  "note": "Fictional company dataset for FileSure testing.",
+  "filings": [
+    {
+      "id": "N001",
+      "form": "Incorporation",
+      "filed": "12/04/2018",
+      "directors": [
+        "Rahul Sharma",
+        "Priya Reddy"
+      ],
+      "capital_inr": 500000
+    },
+    {
+      "id": "N002",
+      "form": "Accounts",
+      "financial_year": "2018-19",
+      "filed": "30/09/2019",
+      "revenue": 2500000,
+      "profit": 300000,
+      "unit": "rupees"
+    },
+    {
+      "id": "N003",
+      "form": "Accounts",
+      "financial_year": "2019-20",
+      "filed": "30/09/2020",
+      "revenue": 4200000,
+      "profit": 650000,
+      "unit": "rupees"
+    },
+    {
+      "id": "N004",
+      "form": "Accounts",
+      "financial_year": "2020-21",
+      "filed": "30/09/2021",
+      "revenue": 3800000,
+      "profit": -200000,
+      "unit": "rupees"
+    },
+    {
+      "id": "N005",
+      "form": "Accounts",
+      "financial_year": "2021-22",
+      "filed": "30/09/2022",
+      "revenue": 6100000,
+      "profit": 900000,
+      "unit": "rupees"
+    },
+    {
+      "id": "N006",
+      "form": "Accounts",
+      "financial_year": "2022-23",
+      "filed": "30/09/2023",
+      "revenue": 9000000,
+      "profit": 1500000,
+      "unit": "rupees"
+    },
+    {
+      "id": "N007",
+      "form": "Annual return",
+      "financial_year": "2022-23",
+      "filed": "15/10/2023",
+      "shareholders": 4
+    },
+    {
+      "id": "N008",
+      "form": "Share allotment",
+      "filed": "15/02/2020",
+      "shares": 10000,
+      "raised_inr": 3000000
+    },
+    {
+      "id": "N009",
+      "form": "Director joined",
+      "filed": "10/06/2021",
+      "financial_year": "2021-22",
+      "name": "Arjun Kumar"
+    }
+  ]
+}
