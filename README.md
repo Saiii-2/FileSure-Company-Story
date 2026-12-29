@@ -1,5 +1,8 @@
 FileSure – Company Financial Analysis
 
+Live Demo Link:- https://filesure-company-analysis.netlify.app/  
+GitHub Repository:- https://github.com/Saiii-2/FileSure-Company-Story
+
 About the Project:--
 
 FileSure is a project I developed to make company financial data easier to understand.
